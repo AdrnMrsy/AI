@@ -93,6 +93,21 @@ def main():
     print("Applying preprocessing steps...")
     X_train, X_test = preprocess_data(X_train_raw, X_test_raw)
     
+    # --- NEW: Save the Preprocessed Dataset ---
+    print("Saving preprocessed datasets to 'output' folder...")
+    os.makedirs('output', exist_ok=True)
+    
+    # Create copies and re-attach the target variable for saving
+    train_saved = X_train.copy()
+    train_saved['Transported'] = y_train.values
+    test_saved = X_test.copy()
+    test_saved['Transported'] = y_test.values
+    
+    # Save to CSV
+    train_saved.to_csv('output/train_preprocessed.csv', index=False)
+    test_saved.to_csv('output/test_preprocessed.csv', index=False)
+    # ------------------------------------------
+
     # 6. Train the Model
     print("Training Random Forest Classifier...")
     rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
